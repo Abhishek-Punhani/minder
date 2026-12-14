@@ -125,11 +125,29 @@ In your `server-config.yaml` file, located in the root Minder directory, find
 the following section:
 
 ```yaml
-github-app:
-  client_id: 'client-id'
-  client_secret: 'client-secret'
-  redirect_uri: 'http://localhost:8080/api/v1/auth/callback/github-app/app' # This needs to match the registered callback URL in the GitHub App
+provider:
+  github-app:
+    client_id: 'client-id'
+    client_secret: 'client-secret'
+    redirect_uri: 'http://localhost:8080/api/v1/auth/callback/github-app/app' # This needs to match the registered callback URL in the GitHub App
+    app_name: 'app-name'
+    app_id: 1234
+    user_id: 1234
+    private_key: '.secrets/github-app.pem'
 ```
+
+All of the GitHub App settings live under `provider.github-app`.
+
+:::note
+
+Older configuration files put `client_id`, `client_secret` and `redirect_uri` in
+a separate top-level `github-app:` section. Minder still reads that section for
+backwards compatibility. Each value set there takes precedence over the same
+value under `provider.github-app`. If you copied an older `server-config.yaml`,
+remove the top-level `github-app:` section so that the values you set here are
+the ones that are used.
+
+:::
 
 Update the `client_id` and `client_secret` values with the following:
 
@@ -140,18 +158,9 @@ Update the `client_id` and `client_secret` values with the following:
 
 - Client Secret : The value you saved previously.
 
-### Add provider configuration
+### Add the app details
 
-Then, find the following section in the same `server-config.yaml` file:
-
-```yaml
-provider:
-  github-app:
-    app_name: 'app-name'
-    app_id: 1234
-    user_id: 1234
-    private_key: '.secrets/github-app.pem'
-```
+Then, update the remaining values in the same `provider.github-app` section.
 
 Update the `app_name` with the name of your app, which you can get by looking at
 the GitHub URL when editing your GitHub App. For example, if the URL is
